@@ -244,15 +244,14 @@
     </defs>
   </svg>
 
-  <div class="mockup-nav">
-    <strong>mockup</strong>
-    <a href="index.html">← hub</a>
-    <a href="hq-home.html">HQ Home</a>
-    <a href="hq-adocao-roi.html">Adoção &amp; ROI</a>
-    <a href="hq-challenges.html" class="active">Challenges</a>
-    <a href="hq-time.html">Time</a>
-    <a href="hq-workflows.html">Workflows</a>
-  </div>
+  <!-- Demo persona switcher -->
+  <nav class="mockup-nav">
+    <a href="index.html" class="demo-brand">altara</a>
+    <span class="demo-sep">DEMO</span>
+    <a href="hq-home.html" class="active">Visão CEO · HQ</a>
+    <a href="coach-home.html">Visão Colaborador · Coach</a>
+    <a href="index.html" class="demo-allscreens">Todas as telas</a>
+  </nav>
 
   <div class="app">
 
@@ -263,7 +262,7 @@
       <a class="nav-item active"><svg class="icon" viewBox="0 0 24 24"><use href="#i-trophy"/></svg> Challenges</a>
       <a class="nav-item" href="hq-time.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-users"/></svg> Time</a>
       <a class="nav-item" href="hq-workflows.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Workflows</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-calendar"/></svg> Programa</a>
+      <a class="nav-item" href="hq-programa.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-calendar"/></svg> Programa</a>
       <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-settings"/></svg> Configurações</a>
     </aside>
 
@@ -274,7 +273,6 @@
           <span class="topbar-context">ZNIT Consultoria · Programa em execução</span>
         </div>
         <div class="topbar-right">
-          <button class="btn btn-ghost btn-icon-only"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bell"/></svg></button>
           <div class="avatar">BM</div>
         </div>
       </header>
@@ -568,5 +566,6 @@
 
   </div>
 
+  <script src="demo.js" defer></script>
 </body>
 </html>

@@ -27,27 +27,26 @@
     </defs>
   </svg>
 
-  <!-- Mockup nav (apenas pros mockups, não é parte do produto) -->
-  <div class="mockup-nav">
-    <strong>mockup</strong>
-    <a href="index.html">← hub</a>
-    <a href="hq-home.html" class="active">HQ Home</a>
-    <a href="coach-home.html">Coach Home</a>
-    <a href="coach-workflow-handoff.html">Workflow Handoff</a>
-    <a href="coach-certificacao.html">Certificação</a>
-  </div>
+  <!-- Demo persona switcher -->
+  <nav class="mockup-nav">
+    <a href="index.html" class="demo-brand">altara</a>
+    <span class="demo-sep">DEMO</span>
+    <a href="hq-home.html" class="active">Visão CEO · HQ</a>
+    <a href="coach-home.html">Visão Colaborador · Coach</a>
+    <a href="index.html" class="demo-allscreens">Todas as telas</a>
+  </nav>
 
   <div class="app">
 
     <!-- Sidebar -->
     <aside class="sidebar">
       <a href="index.html" class="sidebar-logo">altara</a>
-      <a class="nav-item active"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg> Home</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-chart"/></svg> Adoção &amp; ROI</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-trophy"/></svg> Challenges</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-users"/></svg> Time</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Workflows</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-calendar"/></svg> Programa</a>
+      <a class="nav-item active" href="hq-home.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg> Home</a>
+      <a class="nav-item" href="hq-adocao-roi.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-chart"/></svg> Adoção &amp; ROI</a>
+      <a class="nav-item" href="hq-challenges.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-trophy"/></svg> Challenges</a>
+      <a class="nav-item" href="hq-time.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-users"/></svg> Time</a>
+      <a class="nav-item" href="hq-workflows.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Workflows</a>
+      <a class="nav-item" href="hq-programa.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-calendar"/></svg> Programa</a>
       <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-settings"/></svg> Configurações</a>
     </aside>
 
@@ -59,7 +58,6 @@
           <span class="topbar-context">ZNIT Consultoria · Programa em execução</span>
         </div>
         <div class="topbar-right">
-          <button class="btn btn-ghost btn-icon-only"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bell"/></svg></button>
           <div class="avatar">BM</div>
         </div>
       </header>
@@ -155,7 +153,7 @@
           <div class="challenge-banner-countdown">
             <div class="countdown-value">8</div>
             <div class="countdown-label">dias restantes</div>
-            <button class="btn btn-accent btn-sm mt-3">Ver leaderboard</button>
+            <a href="hq-challenges.html" class="btn btn-accent btn-sm mt-3">Ver leaderboard</a>
           </div>
         </div>
 
@@ -166,7 +164,7 @@
           <div class="card">
             <div class="section-title mb-4">
               <h2>Adoção por departamento</h2>
-              <a class="link">Ver detalhes →</a>
+              <a class="link" href="hq-adocao-roi.html">Ver detalhes →</a>
             </div>
             <div class="bar-chart">
               <div class="bar-row">
@@ -204,7 +202,7 @@
           <div class="card">
             <div class="section-title mb-4">
               <h2>Casos-âncora deste mês</h2>
-              <a class="link">Selecionar mais →</a>
+              <a class="link" href="hq-adocao-roi.html">Selecionar mais →</a>
             </div>
             <div class="flex flex-col gap-4">
 
@@ -264,7 +262,7 @@
         <div class="card">
           <div class="section-title mb-4">
             <h2>Programa 60 dias</h2>
-            <a class="link">Ver cronograma completo →</a>
+            <a href="hq-programa.html" class="link">Ver cronograma completo →</a>
           </div>
 
           <div class="flex items-center gap-2 mb-3" style="font-size: 12px; color: var(--neutral-500); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">
@@ -311,5 +309,6 @@
 
   </div>
 
+  <script src="demo.js" defer></script>
 </body>
 </html>

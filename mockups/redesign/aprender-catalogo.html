@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Altara — Aplicação · Encontre seu caso de uso de IA</title>
+  <link rel="stylesheet" href="altara.css">
+  <style>
+    .catalog-hero { text-align: center; max-width: 760px; margin: 0 auto 40px; }
+    .catalog-search {
+      display: flex; align-items: center; gap: 12px;
+      max-width: 580px; margin: 26px auto 0;
+      background: var(--paper-3); border: 1px solid var(--line-2);
+      border-radius: 9999px; padding: 14px 14px 14px 22px;
+      box-shadow: var(--shadow);
+    }
+    .catalog-search:focus-within { border-color: var(--ink); }
+    .catalog-search svg { width: 18px; height: 18px; stroke: var(--ink-3); fill: none; stroke-width: 2; flex-shrink: 0; }
+    .catalog-search input {
+      flex: 1; border: none; outline: none; background: transparent;
+      font-family: inherit; font-size: 15.5px; color: var(--ink);
+    }
+    .catalog-search input::placeholder { color: var(--ink-3); }
+    .catalog-tabs { display: flex; justify-content: center; gap: 8px; margin: 0 0 32px; flex-wrap: wrap; }
+    .ctab {
+      padding: 9px 18px; border-radius: 9999px; font-size: 14px; font-weight: 600;
+      color: var(--ink-2); border: 1px solid var(--line-2); background: var(--paper-3);
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .ctab:hover { border-color: var(--ink-3); }
+    .ctab.active { background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
+    .uc-author {
+      display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-3);
+      margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line);
+    }
+    .uc-author .ava { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); flex-shrink: 0; }
+    .uc { display: flex; flex-direction: column; min-height: 234px; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+    .uc:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--ink-3); }
+    .uc h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; margin: 12px 0 8px; }
+    .uc p { font-size: 14px; line-height: 1.5; color: var(--ink-2); flex: 1; }
+    .uc .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .uc-create {
+      align-items: flex-start; justify-content: center; text-align: left;
+    }
+    .uc-create .plus {
+      width: 46px; height: 46px; border-radius: 50%; background: var(--paper-2); color: var(--ink);
+      display: grid; place-items: center; margin-bottom: 18px;
+    }
+    .uc-create .plus svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .uc-create h3 { color: var(--paper-2); margin-top: 0; }
+    .uc-create p { color: rgba(255,255,255,0.65); }
+    .catalog-foot { text-align: center; margin-top: 48px; padding-top: 34px; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip">
+    <a href="index.html">Landing</a>
+    <a href="home.html" class="on">Aluno (Coach)</a>
+    <a href="onboarding.html">Onboarding</a>
+    <a href="hq-home.html">CEO (HQ)</a>
+    <a href="../index.html" class="sp">← demo v1</a>
+  </div>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="side">
+      <a href="index.html" class="side-brand">ALTARA<span class="tech">tech.</span></a>
+
+      <div class="side-profile">
+        <div class="av">JB</div>
+        <div>
+          <div class="pn">João Bruno</div>
+          <div class="pp">ZNIT · Comercial</div>
+        </div>
+      </div>
+
+      <div class="side-group">Continuar</div>
+      <a href="licao.html" class="side-item">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Retomar lição
+      </a>
+
+      <div class="side-group">Aplicação</div>
+      <a href="home.html" class="side-item">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Início
+      </a>
+      <a href="trilha.html" class="side-item">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Trilhas
+      </a>
+      <a href="aprender-catalogo.html" class="side-item active">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9z"/></svg> Aplicação
+      </a>
+      <a href="recursos.html" class="side-item">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg> Recursos
+      </a>
+      <a href="certificacao.html" class="side-item">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/></svg> Perfil
+      </a>
+
+      <a href="onboarding.html" class="side-item" style="color: var(--accent); font-weight: 600;"><svg class="ic" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Solicitar trilha</a>
+
+      <div class="side-foot">
+        <div class="row"><span>Modo claro</span><span class="toggle"></span></div>
+        <div class="row"><span>Plano</span><span class="plan-pill">Piloto</span></div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <div class="topapp">
+        <div class="crumbs">Aplicação · Catálogo</div>
+        <div class="search">
+          <svg class="arrow" viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--ink-3)"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input type="text" placeholder="Buscar trilhas, recursos, eventos...">
+        </div>
+      </div>
+
+      <div class="canvas">
+
+        <div class="catalog-hero">
+          <h1 class="h1-serif">Encontre seu <span class="it">caso de uso</span> de IA</h1>
+          <p class="lead mt-3">Descreva uma tarefa do seu dia. O Coach gera um plano e um prompt customizado — pronto pra aplicar no seu trabalho.</p>
+          <div class="catalog-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+            <input type="text" placeholder="O que você quer fazer com IA hoje?">
+            <a href="aprender-chat.html" class="btn btn-dark btn-sm">
+              Criar
+              <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="catalog-tabs">
+          <button class="ctab active">Recomendados</button>
+          <button class="ctab">Seus use cases</button>
+          <button class="ctab">Todos</button>
+        </div>
+
+        <div class="grid-3">
+
+          <!-- Create card (highlighted, ink) -->
+          <a href="aprender-chat.html" class="card card-ink uc uc-create">
+            <div class="plus">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <h3>Crie seu próprio use case</h3>
+            <p>Descreva qualquer tarefa do seu dia-a-dia — o Coach conversa com você e gera plano + prompt customizado.</p>
+          </a>
+
+          <a href="aprender-chat.html" class="card uc">
+            <div class="tags">
+              <span class="tag tag-ink">Comercial</span>
+              <span class="tag tag-accent">Plano +2</span>
+            </div>
+            <h3>Qualificar leads de pipeline em 5 minutos</h3>
+            <p>Analise listas de leads contra critérios ICP, priorize por temperatura e gere outreach personalizado.</p>
+            <div class="uc-author"><span class="ava"></span> Criado por Altara Coach</div>
+          </a>
+
+          <a href="aprender-chat.html" class="card uc">
+            <div class="tags">
+              <span class="tag">Comercial</span>
+              <span class="tag tag-accent">Pra você</span>
+            </div>
+            <h3>Briefing pré-reunião com cliente</h3>
+            <p>Compile contexto da conta, últimas interações e perguntas críticas num sumário de 1 página antes da call.</p>
+            <div class="uc-author"><span class="ava"></span> Criado por Altara Coach</div>
+          </a>
+
+          <a href="aprender-chat.html" class="card uc">
+            <div class="tags">
+              <span class="tag">Comercial</span>
+              <span class="tag tag-accent">Pra você</span>
+            </div>
+            <h3>Proposta comercial personalizada</h3>
+            <p>Gera draft de proposta usando briefing do cliente, casos de sucesso da empresa e diferenciais técnicos.</p>
+            <div class="uc-author"><span class="ava"></span> Criado por Altara Coach</div>
+          </a>
+
+          <a href="aprender-chat.html" class="card uc">
+            <div class="tags">
+              <span class="tag">Análise</span>
+              <span class="tag tag-accent">Decisões +1</span>
+            </div>
+            <h3>Identificar tendências em dataset time-series</h3>
+            <p>Detecta picos, anomalias e padrões em dados de performance ao longo do tempo. Gera relatório executivo.</p>
+            <div class="uc-author"><span class="ava"></span> Criado por Altara Coach</div>
+          </a>
+
+          <a href="aprender-chat.html" class="card uc">
+            <div class="tags">
+              <span class="tag tag-ink">Comercial</span>
+            </div>
+            <h3>Follow-up pós-reunião com next steps</h3>
+            <p>Resume a reunião, identifica decisões + ações e gera um e-mail de follow-up estruturado pro cliente.</p>
+            <div class="uc-author"><span class="ava"></span> Criado por Altara Coach</div>
+          </a>
+
+          <a href="aprender-chat.html" class="card uc">
+            <div class="tags">
+              <span class="tag">Operações</span>
+              <span class="tag tag-accent">Pra você</span>
+            </div>
+            <h3>Triagem de tickets de suporte</h3>
+            <p>Categoriza tickets entrantes por urgência + tema e sugere primeira resposta automatizada baseada em FAQ.</p>
+            <div class="uc-author"><span class="ava"></span> Criado por Altara Coach</div>
+          </a>
+
+          <a href="aprender-chat.html" class="card uc">
+            <div class="tags">
+              <span class="tag">Análise</span>
+            </div>
+            <h3>Análise competitiva semanal</h3>
+            <p>Monitora movimentações de 5 concorrentes principais (preço, lançamentos, hiring) num sumário curto.</p>
+            <div class="uc-author"><span class="ava"></span> Criado por Altara Coach</div>
+          </a>
+
+          <a href="aprender-chat.html" class="card uc">
+            <div class="tags">
+              <span class="tag">Marketing</span>
+              <span class="tag tag-accent">Pra você</span>
+            </div>
+            <h3>Pesquisa de mercado com Copilot</h3>
+            <p>Gera relatório executivo de 1 página com panorama, oportunidades e riscos sobre um setor específico.</p>
+            <div class="uc-author"><span class="ava"></span> Criado por Altara Coach</div>
+          </a>
+
+        </div>
+
+        <div class="catalog-foot">
+          <p class="muted mb-3">Não encontrou o que precisa?</p>
+          <a href="aprender-chat.html" class="btn btn-light">
+            <svg class="arrow" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Solicitar use case novo
+          </a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <a href="aprender-chat.html" class="coach-fab" aria-label="Coach">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+  </a>
+
+  <script src="demo.js" defer></script>
+</body>
+</html>

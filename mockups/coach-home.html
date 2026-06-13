@@ -25,26 +25,25 @@
     </defs>
   </svg>
 
-  <div class="mockup-nav">
-    <strong>mockup</strong>
-    <a href="index.html">← hub</a>
-    <a href="hq-home.html">HQ Home</a>
-    <a href="coach-home.html" class="active">Coach Home</a>
-    <a href="coach-workflow-handoff.html">Workflow Handoff</a>
-    <a href="coach-certificacao.html">Certificação</a>
-  </div>
+  <!-- Demo persona switcher -->
+  <nav class="mockup-nav">
+    <a href="index.html" class="demo-brand">altara</a>
+    <span class="demo-sep">DEMO</span>
+    <a href="hq-home.html">Visão CEO · HQ</a>
+    <a href="coach-home.html" class="active">Visão Colaborador · Coach</a>
+    <a href="index.html" class="demo-allscreens">Todas as telas</a>
+  </nav>
 
   <div class="app">
 
     <aside class="sidebar">
       <a href="index.html" class="sidebar-logo">altara</a>
-      <a class="nav-item active"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg> Home</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg> Trilhas</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Workflows</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-user"/></svg> Perfil</a>
-      <a class="nav-item" style="margin-top: 16px; color: var(--altara-600); font-weight: 600;">
-        <svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Solicitar trilha
-      </a>
+      <a class="nav-item active" href="coach-home.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg> Home</a>
+      <a class="nav-item" href="coach-trilha.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg> Trilhas</a>
+      <a class="nav-item" href="coach-apply-catalogo.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg> Aprender</a>
+      <a class="nav-item" href="coach-recursos.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Recursos</a>
+      <a class="nav-item" href="coach-certificacao.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-user"/></svg> Perfil</a>
+      <a class="nav-item" href="coach-onboarding.html" style="margin-top: 16px; color: var(--altara-600); font-weight: 600;"><svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Solicitar trilha</a>
     </aside>
 
     <main class="main">
@@ -54,7 +53,6 @@
           <span class="topbar-context">ZNIT Consultoria · Comercial</span>
         </div>
         <div class="topbar-right">
-          <button class="btn btn-ghost btn-icon-only"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bell"/></svg></button>
           <div class="avatar">JB</div>
         </div>
       </header>
@@ -102,11 +100,11 @@
           <p class="body-sm text-muted mb-6">3 de 5 lições · 60% concluído</p>
 
           <div class="flex gap-3 flex-wrap">
-            <button class="btn btn-primary btn-lg">
+            <a href="coach-licao.html" class="btn btn-primary btn-lg">
               Continuar lição
               <svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-arrow-right"/></svg>
-            </button>
-            <button class="btn btn-ghost">Ver trilha completa</button>
+            </a>
+            <a href="coach-trilha.html" class="btn btn-ghost">Ver trilha completa</a>
           </div>
         </div>
 
@@ -132,7 +130,6 @@
           <div class="challenge-banner-countdown">
             <div class="countdown-value">8</div>
             <div class="countdown-label">dias restantes</div>
-            <button class="btn btn-accent btn-sm mt-3">Ver ranking</button>
           </div>
         </div>
 
@@ -151,14 +148,14 @@
                 </span>
               </div>
             </div>
-            <button class="btn btn-secondary">Ver prévia</button>
+            <a href="coach-workflow-handoff.html" class="btn btn-secondary">Ver prévia</a>
           </div>
         </div>
 
         <!-- Grid: workflows recentes -->
         <div class="section-title mb-4">
           <h2>Disponíveis na sua empresa</h2>
-          <a class="link">Ver biblioteca completa →</a>
+          <a href="coach-recursos.html" class="link">Ver biblioteca completa →</a>
         </div>
 
         <div class="grid-3 mb-8">
@@ -170,7 +167,7 @@
             </div>
             <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Proposta comercial em 5 min</h3>
             <p class="body-sm mb-4">Gera proposta personalizada baseado em briefing do cliente, usando Copilot Studio.</p>
-            <a class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
+            <a href="coach-workflow-handoff.html" class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
           </div>
 
           <div class="card">
@@ -180,7 +177,7 @@
             </div>
             <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Lead enrichment via LinkedIn</h3>
             <p class="body-sm mb-4">Enriquece lista de leads cruzando dados públicos do LinkedIn com GPT custom.</p>
-            <a class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
+            <a href="coach-workflow-handoff.html" class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
           </div>
 
           <div class="card">
@@ -190,7 +187,7 @@
             </div>
             <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Briefing pré-reunião cliente</h3>
             <p class="body-sm mb-4">Compila contexto da conta + últimas interações em sumário pra rodar antes da call.</p>
-            <a class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
+            <a href="coach-workflow-handoff.html" class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
           </div>
 
         </div>
@@ -203,10 +200,10 @@
               <h3 class="h3" style="color: var(--neutral-900);">Você já economizou 8h aplicando workflows do Altara</h3>
               <p class="body-sm text-muted mt-2">5 aplicações reportadas · 3 workflows usados · top 7 do Comercial</p>
             </div>
-            <button class="btn btn-accent">
+            <a href="coach-certificacao.html" class="btn btn-accent">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-arrow-up"/></svg>
               Ver perfil completo
-            </button>
+            </a>
           </div>
         </div>
 
@@ -216,5 +213,6 @@
 
   </div>
 
+  <script src="demo.js" defer></script>
 </body>
 </html>

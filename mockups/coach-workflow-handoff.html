@@ -27,26 +27,25 @@
     </defs>
   </svg>
 
-  <div class="mockup-nav">
-    <strong>mockup</strong>
-    <a href="index.html">← hub</a>
-    <a href="hq-home.html">HQ Home</a>
-    <a href="coach-home.html">Coach Home</a>
-    <a href="coach-workflow-handoff.html" class="active">Workflow Handoff</a>
-    <a href="coach-certificacao.html">Certificação</a>
-  </div>
+  <!-- Demo persona switcher -->
+  <nav class="mockup-nav">
+    <a href="index.html" class="demo-brand">altara</a>
+    <span class="demo-sep">DEMO</span>
+    <a href="hq-home.html">Visão CEO · HQ</a>
+    <a href="coach-home.html" class="active">Visão Colaborador · Coach</a>
+    <a href="index.html" class="demo-allscreens">Todas as telas</a>
+  </nav>
 
   <div class="app">
 
     <aside class="sidebar">
       <a href="index.html" class="sidebar-logo">altara</a>
       <a class="nav-item" href="coach-home.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg> Home</a>
-      <a class="nav-item active"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg> Trilhas</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Workflows</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-user"/></svg> Perfil</a>
-      <a class="nav-item" style="margin-top: 16px; color: var(--altara-600); font-weight: 600;">
-        <svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Solicitar trilha
-      </a>
+      <a class="nav-item" href="coach-trilha.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg> Trilhas</a>
+      <a class="nav-item" href="coach-apply-catalogo.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg> Aprender</a>
+      <a class="nav-item active" href="coach-recursos.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Recursos</a>
+      <a class="nav-item" href="coach-certificacao.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-user"/></svg> Perfil</a>
+      <a class="nav-item" href="coach-onboarding.html" style="margin-top: 16px; color: var(--altara-600); font-weight: 600;"><svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Solicitar trilha</a>
     </aside>
 
     <main class="main">
@@ -60,7 +59,6 @@
           <span class="topbar-context">Trilha · Fundamentos de IA pro Comercial</span>
         </div>
         <div class="topbar-right">
-          <button class="btn btn-ghost btn-icon-only"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bell"/></svg></button>
           <div class="avatar">JB</div>
         </div>
       </header>
@@ -210,10 +208,10 @@ Use dados do mercado brasileiro quando disponíveis. Inclua fontes verificáveis
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-external"/></svg>
                 Usar agora
               </button>
-              <button class="btn btn-secondary">
+              <a href="coach-certificacao.html" class="btn btn-secondary">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-check"/></svg>
                 Reportar aplicação real
-              </button>
+              </a>
               <button class="btn btn-ghost">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-bookmark"/></svg>
                 Salvar pra depois
@@ -237,5 +235,6 @@ Use dados do mercado brasileiro quando disponíveis. Inclua fontes verificáveis
 
   </div>
 
+  <script src="demo.js" defer></script>
 </body>
 </html>

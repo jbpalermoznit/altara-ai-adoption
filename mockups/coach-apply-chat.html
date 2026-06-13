@@ -364,27 +364,25 @@
     </defs>
   </svg>
 
-  <div class="mockup-nav">
-    <strong>mockup</strong>
-    <a href="index.html">← hub</a>
-    <a href="coach-apply-catalogo.html">Apply Catálogo</a>
-    <a href="coach-apply-chat.html" class="active">Apply Chat</a>
-    <a href="coach-apply-output.html">Apply Output</a>
-    <a href="coach-home.html">Coach Home</a>
-  </div>
+  <!-- Demo persona switcher -->
+  <nav class="mockup-nav">
+    <a href="index.html" class="demo-brand">altara</a>
+    <span class="demo-sep">DEMO</span>
+    <a href="hq-home.html">Visão CEO · HQ</a>
+    <a href="coach-home.html" class="active">Visão Colaborador · Coach</a>
+    <a href="index.html" class="demo-allscreens">Todas as telas</a>
+  </nav>
 
   <div class="app">
 
     <aside class="sidebar">
       <a href="index.html" class="sidebar-logo">altara</a>
       <a class="nav-item" href="coach-home.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg> Home</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg> Trilhas</a>
-      <a class="nav-item active"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg> Apply</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Workflows</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-user"/></svg> Perfil</a>
-      <a class="nav-item" style="margin-top: 16px; color: var(--altara-600); font-weight: 600;">
-        <svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Solicitar trilha
-      </a>
+      <a class="nav-item" href="coach-trilha.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg> Trilhas</a>
+      <a class="nav-item active" href="coach-apply-catalogo.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg> Aprender</a>
+      <a class="nav-item" href="coach-recursos.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Recursos</a>
+      <a class="nav-item" href="coach-certificacao.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-user"/></svg> Perfil</a>
+      <a class="nav-item" href="coach-onboarding.html" style="margin-top: 16px; color: var(--altara-600); font-weight: 600;"><svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Solicitar trilha</a>
     </aside>
 
     <main class="main">
@@ -394,7 +392,6 @@
           <span class="topbar-context">ZNIT Consultoria · Comercial</span>
         </div>
         <div class="topbar-right">
-          <button class="btn btn-ghost btn-icon-only"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bell"/></svg></button>
           <div class="avatar">JB</div>
         </div>
       </header>
@@ -504,11 +501,11 @@ Tarefa: gerar briefing pré-reunião pra cliente do setor [SETOR]...</div>
               </div>
 
               <div class="suggested-replies">
-                <button class="suggested-reply">Contexto da empresa (setor, tamanho, faturamento, modelo)</button>
-                <button class="suggested-reply">Pessoas envolvidas (cargos, histórico no LinkedIn, conexões mutuais)</button>
-                <button class="suggested-reply">Histórico de interações (e-mails, reuniões anteriores, comunicações)</button>
-                <button class="suggested-reply">Dores típicas do setor + como ZNIT resolve</button>
-                <button class="suggested-reply">Perguntas estratégicas pra fazer na call</button>
+                <a href="coach-apply-output.html" class="suggested-reply">Contexto da empresa (setor, tamanho, faturamento, modelo)</a>
+                <a href="coach-apply-output.html" class="suggested-reply">Pessoas envolvidas (cargos, histórico no LinkedIn, conexões mutuais)</a>
+                <a href="coach-apply-output.html" class="suggested-reply">Histórico de interações (e-mails, reuniões anteriores, comunicações)</a>
+                <a href="coach-apply-output.html" class="suggested-reply">Dores típicas do setor + como ZNIT resolve</a>
+                <a href="coach-apply-output.html" class="suggested-reply">Perguntas estratégicas pra fazer na call</a>
               </div>
 
             </div>
@@ -516,9 +513,9 @@ Tarefa: gerar briefing pré-reunião pra cliente do setor [SETOR]...</div>
             <div class="chat-input-area">
               <div class="chat-input">
                 <textarea placeholder="Ou escreva sua resposta..." rows="1"></textarea>
-                <button class="send-btn">
+                <a href="coach-apply-output.html" class="send-btn">
                   <svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-arrow-up"/></svg>
-                </button>
+                </a>
               </div>
             </div>
 
@@ -532,5 +529,6 @@ Tarefa: gerar briefing pré-reunião pra cliente do setor [SETOR]...</div>
 
   </div>
 
+  <script src="demo.js" defer></script>
 </body>
 </html>

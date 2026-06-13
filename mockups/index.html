@@ -106,6 +106,85 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
     }
+    /* Persona doors */
+    .doors {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+    @media (max-width: 768px) { .doors { grid-template-columns: 1fr; } }
+    .door {
+      position: relative;
+      border-radius: 20px;
+      padding: 36px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      min-height: 240px;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .door:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(10,10,10,0.14); }
+    .door-ceo {
+      background: var(--black);
+      color: #fff;
+    }
+    .door-coach {
+      background: linear-gradient(150deg, var(--altara-600), var(--altara-700));
+      color: #fff;
+    }
+    .door-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 14px;
+    }
+    .door h2 {
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .door p {
+      font-size: 15px;
+      line-height: 23px;
+      opacity: 0.82;
+      max-width: 360px;
+    }
+    .door-enter {
+      margin-top: auto;
+      padding-top: 22px;
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .door-coach .door-enter { color: #fff; }
+    /* Journey strips */
+    .journeys { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .journey {
+      padding: 13px 18px;
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--neutral-500);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      line-height: 2;
+    }
+    .journey-label { font-weight: 600; color: var(--neutral-700); margin-right: 4px; }
+    .journey a { color: var(--altara-600); font-weight: 600; padding: 3px 7px; border-radius: 6px; }
+    .journey a:hover { background: var(--altara-50); }
+    .journey .sep { color: var(--neutral-300); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -113,8 +192,54 @@
   <div class="hub">
 
     <header class="hub-header">
-      <h1>Altara mockups</h1>
-      <p>Telas navegáveis do produto. Use pra demonstrar visão pra CEOs em reuniões, validar fluxos com clientes piloto, ou como brief visual pra dev.</p>
+      <h1>Altara</h1>
+      <p>Plataforma de adoção de IA. Escolha por onde entrar — a visão do CEO/líder no HQ, ou a experiência do colaborador no Coach. Tudo é navegável: clique nos itens da barra lateral e nos botões pra percorrer o fluxo.</p>
+
+      <div class="doors">
+        <a href="hq-home.html" class="door door-ceo">
+          <div class="door-eyebrow">Para o CEO / líder</div>
+          <h2>HQ</h2>
+          <p>ROI visível, adoção por departamento, Challenges com leaderboard, time e biblioteca de workflows. O programa de 60 dias medido em semanas.</p>
+          <span class="door-enter">Entrar no HQ →</span>
+        </a>
+        <a href="coach-onboarding.html" class="door door-coach">
+          <div class="door-eyebrow">Para o colaborador</div>
+          <h2>Coach</h2>
+          <p>Começa pelo onboarding (7 perguntas geram a trilha personalizada), conhece o Coach, faz a lição interativa, aplica workflows prontos e usa o Apply pra virar problema do dia em plano de ação.</p>
+          <span class="door-enter">Começar a jornada →</span>
+        </a>
+      </div>
+
+      <div class="journeys">
+        <div class="journey">
+          <span class="journey-label">Jornada do colaborador:</span>
+          <a href="coach-onboarding.html">Onboarding</a><span class="sep">→</span>
+          <a href="coach-persona-intro.html">Conhecer Coach</a><span class="sep">→</span>
+          <a href="coach-home.html">Home</a><span class="sep">→</span>
+          <a href="coach-trilha.html">Trilha</a><span class="sep">→</span>
+          <a href="coach-licao.html">Lição interativa</a><span class="sep">→</span>
+          <a href="coach-celebracao-intermediaria.html">Celebração</a><span class="sep">→</span>
+          <a href="coach-recursos.html">Recursos</a><span class="sep">→</span>
+          <a href="coach-workflow-handoff.html">Workflow</a><span class="sep">→</span>
+          <a href="coach-certificacao.html">Certificação</a>
+        </div>
+        <div class="journey">
+          <span class="journey-label">Aprender (use cases):</span>
+          <a href="coach-apply-catalogo.html">Catálogo</a><span class="sep">→</span>
+          <a href="coach-apply-chat.html">Coach chat</a><span class="sep">→</span>
+          <a href="coach-apply-output.html">Action Plan</a><span class="sep">→</span>
+          <a href="coach-workflow-handoff.html">vira Workflow</a>
+        </div>
+        <div class="journey">
+          <span class="journey-label">Visão do CEO (HQ):</span>
+          <a href="hq-home.html">Home</a><span class="sep">→</span>
+          <a href="hq-programa.html">Programa 60 dias</a><span class="sep">→</span>
+          <a href="hq-adocao-roi.html">Adoção &amp; ROI</a><span class="sep">→</span>
+          <a href="hq-challenges.html">Challenges</a><span class="sep">→</span>
+          <a href="hq-time.html">Time</a><span class="sep">→</span>
+          <a href="hq-workflows.html">Workflows</a>
+        </div>
+      </div>
     </header>
 
     <section class="hub-section">
@@ -229,6 +354,13 @@
     <section class="hub-section">
       <div class="hub-section-title">HQ profundidade · Round 3</div>
       <div class="hub-grid">
+        <a href="hq-programa.html" class="hub-card">
+          <span class="hub-card-label">Novo</span>
+          <h3>Programa 60 dias</h3>
+          <p>O começo-meio-fim do programa: Setup → Diagnóstico → Challenge 1 → Checkpoint → Challenge 2 → Review com ROI. Timeline das 6 fases com resultado de cada uma e ROI projetado na review final.</p>
+          <div class="hub-card-arrow">Ver tela →</div>
+        </a>
+
         <a href="hq-adocao-roi.html" class="hub-card">
           <span class="hub-card-label">Round 3</span>
           <h3>HQ Adoção &amp; ROI</h3>
@@ -272,5 +404,6 @@
 
   </div>
 
+  <script src="demo.js" defer></script>
 </body>
 </html>
