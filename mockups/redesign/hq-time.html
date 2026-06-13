@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Altara — Time (HQ)</title>
+  <link rel="stylesheet" href="altara.css">
+  <style>
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+    .tav { width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: var(--paper-2); display: grid; place-items: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+    .tav.bad { background: #F1DBD7; color: #8B3A2B; }
+    .tbl-wrap { background: var(--paper-3); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+    .tbl-wrap .vtable th:first-child, .tbl-wrap .vtable td:first-child { padding-left: 22px; }
+    .tbl-wrap .vtable th:last-child, .tbl-wrap .vtable td:last-child { padding-right: 22px; }
+    .vsearch-wrap { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-2); background: var(--paper-3); border-radius: 9999px; padding: 0 16px; flex: 1; max-width: 300px; }
+    .vsearch-wrap input { border: none; outline: none; background: transparent; font-family: inherit; font-size: 14px; padding: 9px 0; width: 100%; }
+    .pager { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-top: 1px solid var(--line); background: var(--paper-2); font-size: 13px; color: var(--ink-2); }
+    .pager .pages { display: flex; gap: 6px; }
+    .pgb { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--paper-3); font-size: 13px; color: var(--ink-2); }
+    .pgb.active { background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
+    .danger-row td { background: #FBF1EF !important; }
+    .tx-ok { color: #2C7A46; font-weight: 600; }
+    .tx-warn { color: #9A6A06; font-weight: 600; }
+    .tx-bad { color: #B0463A; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip">
+    <a href="index.html">Landing</a>
+    <a href="home.html">Aluno (Coach)</a>
+    <a href="onboarding.html">Onboarding</a>
+    <a href="hq-home.html" class="on">CEO (HQ)</a>
+    <a href="../index.html" class="sp">← demo v1</a>
+  </div>
+
+  <div class="app">
+    <aside class="side">
+      <a href="index.html" class="side-brand">ALTARA<span class="tech">tech.</span></a>
+      <div class="side-profile">
+        <div class="av">BM</div>
+        <div><div class="pn">Brittany</div><div class="pp">ZNIT · CEO</div></div>
+      </div>
+      <div class="side-group">Programa</div>
+      <a href="hq-home.html" class="side-item"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Início</a>
+      <a href="hq-programa.html" class="side-item"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Programa</a>
+      <div class="side-group">Adoção</div>
+      <a href="hq-adocao.html" class="side-item"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg> Adoção &amp; ROI</a>
+      <a href="hq-challenges.html" class="side-item"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9V4h12v5a6 6 0 0 1-12 0z"/><path d="M9 17h6v4H9z"/><path d="M12 15v2"/></svg> Challenges</a>
+      <a href="hq-time.html" class="side-item active"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg> Time</a>
+      <a href="hq-workflows.html" class="side-item"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg> Workflows</a>
+      <div class="side-foot">
+        <div class="row"><span>Modo claro</span><span class="toggle"></span></div>
+        <div class="row"><span>Plano</span><span class="plan-pill">Piloto</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topapp">
+        <div class="crumbs">HQ · Time</div>
+      </div>
+
+      <div class="canvas">
+
+        <div class="page-head">
+          <div>
+            <h1 class="h1-serif">Time</h1>
+            <p class="lead mt-2">32 funcionários cadastrados · 23 ativos esta semana.</p>
+          </div>
+          <div class="flex gap-3 wrap-flex">
+            <button class="btn btn-light btn-sm">
+              <svg class="arrow" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exportar CSV
+            </button>
+            <button class="btn btn-dark btn-sm">
+              <svg class="arrow" viewBox="0 0 24 24" style="width:16px;height:16px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Enviar lembrete pra inativos
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI strip -->
+        <div class="grid-4 mb-6">
+          <div class="kpi"><div class="lab">Total cadastrados</div><div class="val">32</div><div class="muted mt-2" style="font-size:12.5px">5 departamentos</div></div>
+          <div class="kpi"><div class="lab">Ativos na semana</div><div class="val">23</div><div class="delta delta-up mt-2">+57pp vs. baseline</div></div>
+          <div class="kpi"><div class="lab">Certificados</div><div class="val">23</div><div class="muted mt-2" style="font-size:12.5px">72% do time</div></div>
+          <div class="kpi"><div class="lab">Inativos &gt;14d</div><div class="val">4</div><div class="delta delta-down mt-2">Precisam de empurrão</div></div>
+        </div>
+
+        <!-- Filter row -->
+        <div class="filterbar mb-6">
+          <div class="vsearch-wrap">
+            <svg class="arrow" viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--ink-3)"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+            <input type="text" placeholder="Buscar funcionário...">
+          </div>
+          <select class="vselect">
+            <option>Departamento: Todos</option>
+            <option>Marketing</option><option>Comercial</option><option>Operações</option><option>CS</option><option>Produto</option>
+          </select>
+          <select class="vselect">
+            <option>Status: Todos</option><option>Ativos</option><option>Atrasados</option><option>Inativos</option>
+          </select>
+          <select class="vselect"><option>Senioridade: Todas</option></select>
+          <select class="vselect"><option>Ordenar: Pontos ↓</option></select>
+        </div>
+
+        <!-- Team table -->
+        <div class="tbl-wrap">
+          <table class="vtable">
+            <thead>
+              <tr>
+                <th>Funcionário</th>
+                <th>Cargo</th>
+                <th>Departamento</th>
+                <th>Status</th>
+                <th>Último login</th>
+                <th class="num">Pontos</th>
+                <th class="num">Trilhas</th>
+                <th class="num">Workflows</th>
+                <th class="num">Aplicações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="flex items-center gap-3"><span class="tav">MS</span><strong>Mariana Souza</strong></div></td>
+                <td>Analista de Marketing Sênior</td>
+                <td><span class="tag">Marketing</span></td>
+                <td><span class="dot dot-ok"></span>Ativo</td>
+                <td>Hoje, 09:42</td>
+                <td class="num">1.420</td><td class="num">3</td><td class="num">5</td><td class="num tx-ok">12</td>
+              </tr>
+              <tr>
+                <td><div class="flex items-center gap-3"><span class="tav">RF</span><strong>Rafael Fernandes</strong></div></td>
+                <td>Account Executive</td>
+                <td><span class="tag">Comercial</span></td>
+                <td><span class="dot dot-ok"></span>Ativo</td>
+                <td>Hoje, 08:15</td>
+                <td class="num">1.180</td><td class="num">2</td><td class="num">4</td><td class="num tx-ok">9</td>
+              </tr>
+              <tr>
+                <td><div class="flex items-center gap-3"><span class="tav">PL</span><strong>Patrícia Lima</strong></div></td>
+                <td>Coordenadora de Operações</td>
+                <td><span class="tag">Operações</span></td>
+                <td><span class="dot dot-ok"></span>Ativo</td>
+                <td>Ontem, 16:22</td>
+                <td class="num">980</td><td class="num">2</td><td class="num">3</td><td class="num tx-ok">14</td>
+              </tr>
+              <tr>
+                <td><div class="flex items-center gap-3"><span class="tav">CA</span><strong>Carlos Andrade</strong></div></td>
+                <td>Account Executive</td>
+                <td><span class="tag">Comercial</span></td>
+                <td><span class="dot dot-ok"></span>Ativo</td>
+                <td>Hoje, 11:30</td>
+                <td class="num">820</td><td class="num">2</td><td class="num">3</td><td class="num">7</td>
+              </tr>
+              <tr>
+                <td><div class="flex items-center gap-3"><span class="tav">DC</span><strong>Diego Castro</strong></div></td>
+                <td>Especialista em Conteúdo</td>
+                <td><span class="tag">Marketing</span></td>
+                <td><span class="dot dot-ok"></span>Ativo</td>
+                <td>Hoje, 10:18</td>
+                <td class="num">740</td><td class="num">2</td><td class="num">3</td><td class="num">6</td>
+              </tr>
+              <tr>
+                <td><div class="flex items-center gap-3"><span class="tav">AS</span><strong>Ana Silva</strong></div></td>
+                <td>CS Manager</td>
+                <td><span class="tag">CS</span></td>
+                <td><span class="dot dot-ok"></span>Ativo</td>
+                <td>Hoje, 14:05</td>
+                <td class="num">680</td><td class="num">2</td><td class="num">2</td><td class="num">5</td>
+              </tr>
+              <tr>
+                <td><div class="flex items-center gap-3"><span class="tav">JB</span><strong>João Bruno Palermo</strong></div></td>
+                <td>Analista Comercial Sênior</td>
+                <td><span class="tag">Comercial</span></td>
+                <td><span class="dot dot-ok"></span>Ativo</td>
+                <td>Hoje, 15:12</td>
+                <td class="num">620</td><td class="num">1</td><td class="num">3</td><td class="num">5</td>
+              </tr>
+              <tr>
+                <td><div class="flex items-center gap-3"><span class="tav">FT</span><strong>Fernanda Torres</strong></div></td>
+                <td>Product Manager</td>
+                <td><span class="tag">Produto</span></td>
+                <td><span class="dot dot-ok"></span>Ativo</td>
+                <td>Ontem, 11:45</td>
+                <td class="num">580</td><td class="num">2</td><td class="num">2</td><td class="num">4</td>
+              </tr>
+              <tr>
+                <td><div class="flex items-center gap-3"><span class="tav">LP</span><strong>Lucas Pereira</strong></div></td>
+                <td>Analista de Operações</td>
+                <td><span class="tag">Operações</span></td>
+                <td><span class="dot dot-warn"></span>Atrasado</td>
+                <td>4 dias atrás</td>
+                <td class="num">510</td><td class="num">1</td><td class="num">2</td><td class="num tx-warn">2</td>
+              </tr>
+              <tr>
+                <td><div class="flex items-center gap-3"><span class="tav">JM</span><strong>Juliana Martins</strong></div></td>
+                <td>CS Specialist</td>
+                <td><span class="tag">CS</span></td>
+                <td><span class="dot dot-ok"></span>Ativo</td>
+                <td>Hoje, 09:00</td>
+                <td class="num">460</td><td class="num">1</td><td class="num">2</td><td class="num">3</td>
+              </tr>
+              <tr class="danger-row">
+                <td><div class="flex items-center gap-3"><span class="tav bad">RM</span><strong>Roberto Mendes</strong></div></td>
+                <td>Sales Development Rep</td>
+                <td><span class="tag">Comercial</span></td>
+                <td><span class="dot dot-bad"></span>Inativo</td>
+                <td><span class="tx-bad">22 dias atrás</span></td>
+                <td class="num">120</td><td class="num">0</td><td class="num">0</td><td class="num tx-bad">0</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="pager">
+            <span>Mostrando 1–11 de 32 funcionários</span>
+            <div class="pages">
+              <button class="pgb">‹</button>
+              <button class="pgb active">1</button>
+              <button class="pgb">2</button>
+              <button class="pgb">3</button>
+              <button class="pgb">›</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="demo.js" defer></script>
+</body>
+</html>

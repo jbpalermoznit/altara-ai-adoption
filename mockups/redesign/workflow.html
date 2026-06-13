@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Altara — Pesquisa de Mercado com Copilot</title>
+  <link rel="stylesheet" href="altara.css">
+  <style>
+    /* v2 workflow handoff tokens */
+    .wf-steps { list-style: none; counter-reset: wf; display: flex; flex-direction: column; gap: 18px; }
+    .wf-steps li { counter-increment: wf; display: flex; gap: 16px; align-items: flex-start; }
+    .wf-steps li::before {
+      content: counter(wf); flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--ink); color: var(--paper-2);
+      display: grid; place-items: center; font-weight: 700; font-size: 13px;
+      font-family: 'Satoshi', sans-serif;
+    }
+    .wf-steps li .st { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); padding-top: 3px; }
+    .wf-steps li .st strong { color: var(--ink); font-weight: 600; }
+    .fill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px){ .fill-grid { grid-template-columns: 1fr; } }
+    .fill-field label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 7px; }
+    .fill-field input {
+      width: 100%; font-family: inherit; font-size: 14.5px; color: var(--ink);
+      background: var(--paper-3); border: 1px solid var(--line-2); border-radius: var(--r-sm);
+      padding: 12px 14px; outline: none;
+    }
+    .fill-field input:focus { border-color: var(--ink); }
+    .ph { color: var(--accent); }
+    .note {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 13.5px; line-height: 1.5; color: var(--ink-2);
+      background: var(--accent-soft); border: 1px solid #ddd6f7; border-radius: var(--r);
+      padding: 13px 15px;
+    }
+    .note svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .wf-section { margin-bottom: 36px; }
+    .wf-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 16px; }
+    .save-list { padding-left: 22px; color: var(--ink-2); line-height: 1.85; font-size: 14px; }
+    .save-list strong { color: var(--ink); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip">
+    <a href="index.html">Landing</a>
+    <a href="home.html" class="on">Aluno (Coach)</a>
+    <a href="onboarding.html">Onboarding</a>
+    <a href="hq-home.html">CEO (HQ)</a>
+    <a href="../index.html" class="sp">← demo v1</a>
+  </div>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="side">
+      <a href="index.html" class="side-brand">ALTARA<span class="tech">tech.</span></a>
+
+      <div class="side-profile">
+        <div class="av">JB</div>
+        <div>
+          <div class="pn">João Bruno</div>
+          <div class="pp">ZNIT · Comercial</div>
+        </div>
+      </div>
+
+      <div class="side-group">Continuar</div>
+      <a href="licao.html" class="side-item">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Retomar lição
+      </a>
+
+      <div class="side-group">Aplicação</div>
+      <a href="home.html" class="side-item">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Início
+      </a>
+      <a href="trilha.html" class="side-item">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Trilhas
+      </a>
+      <a href="aprender-catalogo.html" class="side-item">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9z"/></svg> Aplicação
+      </a>
+      <a href="recursos.html" class="side-item active">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg> Recursos
+      </a>
+      <a href="certificacao.html" class="side-item">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/></svg> Perfil
+      </a>
+
+      <a href="onboarding.html" class="side-item" style="color: var(--accent); font-weight: 600;"><svg class="ic" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Solicitar trilha</a>
+
+      <div class="side-foot">
+        <div class="row"><span>Modo claro</span><span class="toggle"></span></div>
+        <div class="row"><span>Plano</span><span class="plan-pill">Piloto</span></div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <div class="topapp">
+        <div class="crumbs">Recursos · Pesquisa de Mercado com Copilot</div>
+        <div class="search">
+          <svg class="arrow" viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--ink-3)"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input type="text" placeholder="Buscar workflow por nome, tarefa ou ferramenta...">
+        </div>
+      </div>
+
+      <div class="canvas" style="max-width:880px">
+
+        <a href="recursos.html" class="flex items-center gap-2 muted mb-6" style="font-size:13.5px;font-weight:600">
+          <svg class="arrow" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Voltar pra Recursos
+        </a>
+
+        <!-- Header -->
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-4 wrap-flex">
+            <span class="tag tag-accent">Comercial &amp; Marketing</span>
+            <span class="muted" style="font-size:13px;display:inline-flex;align-items:center;gap:6px">
+              <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              ~30 min de execução
+            </span>
+            <span class="muted" style="font-size:13px;display:inline-flex;align-items:center;gap:6px">
+              <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9z"/></svg>
+              Microsoft Copilot
+            </span>
+          </div>
+          <h1 class="h1-serif">Pesquisa de Mercado <span class="it">com Copilot</span></h1>
+          <p class="lead mt-3" style="max-width:60ch">Gera um relatório executivo de 1 página com panorama, oportunidades e riscos do mercado, em ~30 min. 8 colegas já usaram.</p>
+        </div>
+
+        <!-- Passo a passo -->
+        <div class="card wf-section">
+          <div class="wf-label">Passo a passo</div>
+          <ol class="wf-steps">
+            <li><div class="st"><strong>Defina o setor e produto-alvo da pesquisa</strong> antes de rodar. Tenha em mãos: nome do produto/serviço, segmento de mercado (B2B/B2C), região de interesse (BR, LATAM, global).</div></li>
+            <li><div class="st"><strong>Abra o Microsoft Copilot</strong> em qualquer app do M365 (Word recomendado pra output formatado). Use o botão "Copilot" na ribbon superior.</div></li>
+            <li><div class="st"><strong>Cole o prompt abaixo</strong> (já preenchido com seu setor e produto). Aguarde a resposta inicial — Copilot vai gerar um esboço estruturado.</div></li>
+            <li><div class="st"><strong>Refine pedindo dados do mercado brasileiro</strong> ("foque em dados BR de 2024-2025") e fontes ("inclua referências verificáveis").</div></li>
+            <li><div class="st"><strong>Exporte como Word</strong> pra revisar e ajustar antes de mandar pro cliente. Documento fica pronto pra apresentação.</div></li>
+          </ol>
+        </div>
+
+        <!-- Fill fields -->
+        <div class="wf-section">
+          <div class="wf-label">Personalize o prompt</div>
+          <div class="fill-grid mb-4">
+            <div class="fill-field">
+              <label>Setor</label>
+              <input type="text" placeholder="Ex: consultoria de TI mid-market" value="consultoria de TI mid-market">
+            </div>
+            <div class="fill-field">
+              <label>Produto</label>
+              <input type="text" placeholder="Ex: serviço de adoção do Microsoft 365 Copilot" value="serviço de adoção do Microsoft 365 Copilot">
+            </div>
+          </div>
+          <div class="note">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Preencha os 2 campos antes de copiar — o Coach substitui no prompt automaticamente.
+          </div>
+        </div>
+
+        <!-- Prompt -->
+        <div class="wf-section">
+          <div class="wf-label">Prompt otimizado</div>
+          <div class="promptbox">
+            <button class="copy">Copiar</button>Você é um analista de pesquisa de mercado especializado em <span class="ph">consultoria de TI mid-market</span>.
+
+Sua tarefa: gerar um relatório executivo de 1 página com 3 seções (panorama, oportunidades, riscos) sobre <span class="ph">serviço de adoção do Microsoft 365 Copilot</span>.
+
+Estrutura desejada:
+1. Panorama do mercado (tamanho, crescimento, principais players)
+2. 3 oportunidades concretas que justificam entrada/expansão
+3. 3 riscos relevantes (regulatórios, concorrenciais, macro)
+
+Use dados do mercado brasileiro quando disponíveis. Inclua fontes verificáveis. Tom executivo, frases curtas.</div>
+        </div>
+
+        <!-- Salvar como agente -->
+        <div class="card card-soft wf-section">
+          <div class="wf-label" style="margin-bottom:6px">Configurar de fato — pra reuso recorrente</div>
+          <p class="mb-4" style="font-weight:600;font-size:15px">Salve esse prompt como agente reutilizável no Copilot Studio:</p>
+          <ol class="save-list">
+            <li>Abra o <strong>Copilot Studio</strong> (admin precisa ter habilitado pra sua conta)</li>
+            <li>Crie novo agente: nome "Pesquisa de Mercado"</li>
+            <li>Cole o prompt acima como <em>instructions</em> do agente</li>
+            <li>Habilite "Knowledge sources" se quiser conectar o SharePoint da empresa com pesquisas anteriores</li>
+            <li>Publique e use diretamente no Teams ou Outlook</li>
+          </ol>
+          <a href="#" class="flex items-center gap-2 mt-4" style="font-size:13.5px;font-weight:600;color:var(--accent)">
+            <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Abrir Copilot Studio
+          </a>
+        </div>
+
+        <!-- CTAs -->
+        <div class="card card-accent flex items-center justify-between wrap-flex gap-4">
+          <div style="min-width:240px">
+            <div class="eyebrow mb-2" style="color:var(--accent)">+ 50 pts ao reportar aplicação real</div>
+            <h3 class="h2-serif">Usou esse workflow no trabalho?</h3>
+            <p class="lead mt-2" style="font-size:14.5px;max-width:52ch">Marque "Reportar aplicação real". Conta pro seu ranking e entra no ROI agregado da empresa.</p>
+          </div>
+          <a href="certificacao.html" class="btn btn-dark">
+            <svg viewBox="0 0 24 24" style="width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polyline points="20 6 9 17 4 12"/></svg>
+            Reportar aplicação real
+          </a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <a href="#" class="coach-fab" aria-label="Coach">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+  </a>
+
+  <script src="demo.js" defer></script>
+</body>
+</html>

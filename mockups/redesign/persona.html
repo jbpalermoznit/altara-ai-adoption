@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Altara — Seu Coach</title>
+  <link rel="stylesheet" href="altara.css">
+  <style>
+    .ob-top { display: flex; justify-content: center; padding: 26px 20px 0; }
+    .ob-top .brand { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .ob-top .brand .tech { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; }
+    .persona-wrap { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 140px); padding: 40px 20px 80px; }
+    .coach-avatar { width: 76px; height: 76px; border-radius: 50%; background: var(--ink); color: var(--paper-2); display: grid; place-items: center; margin: 0 auto 24px; }
+    .persona-bullet { display: flex; align-items: center; gap: 13px; font-size: 15px; line-height: 1.5; text-align: left; }
+    .persona-bullet .ck { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; flex-shrink: 0; color: var(--ink); }
+    .persona-bullet .ck svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .persona-bullets { display: flex; flex-direction: column; gap: 16px; max-width: 420px; margin: 32px auto 36px; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip">
+    <a href="index.html">Landing</a>
+    <a href="home.html">Aluno (Coach)</a>
+    <a href="onboarding.html" class="on">Onboarding</a>
+    <a href="hq-home.html">CEO (HQ)</a>
+    <a href="../index.html" class="sp">← demo v1</a>
+  </div>
+
+  <div class="ob-top">
+    <a href="index.html" class="brand">ALTARA<span class="tech">tech.</span></a>
+  </div>
+
+  <div class="persona-wrap">
+    <div class="card" style="max-width:560px; text-align:center; padding:48px 48px 44px; box-shadow: var(--shadow-lg);">
+
+      <div class="eyebrow mb-4">Altara Coach</div>
+
+      <div class="coach-avatar">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+      </div>
+
+      <h1 class="h1-serif">Olá, <span class="it">João!</span></h1>
+      <p class="lead mt-3" style="font-size:17px; max-width:42ch; margin-left:auto; margin-right:auto;">Sou seu coach pessoal de IA — aqui pra te ajudar a embeddar IA no seu trabalho diário, do jeito que faz sentido pro seu cargo.</p>
+
+      <div class="persona-bullets">
+        <div class="persona-bullet">
+          <div class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Identifico tarefas específicas onde a IA pode ajudar
+        </div>
+        <div class="persona-bullet">
+          <div class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Mostro vantagens e limites da IA pra cada caso
+        </div>
+        <div class="persona-bullet">
+          <div class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Dou plano acionável e prompt pronto pra usar
+        </div>
+        <div class="persona-bullet">
+          <div class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Personalizo tudo pro seu cargo e ferramentas da ZNIT
+        </div>
+      </div>
+
+      <div class="flex gap-3" style="justify-content:center; flex-wrap:wrap;">
+        <a href="home.html" class="btn btn-dark btn-lg">Começar</a>
+        <a href="onboarding.html" class="btn btn-ghost">Rever meu perfil</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="demo.js" defer></script>
+</body>
+</html>

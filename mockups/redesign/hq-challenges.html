@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Altara — Challenges (HQ)</title>
+  <link rel="stylesheet" href="altara.css">
+  <style>
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+    .ptabs { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+    .ptab { padding: 9px 18px; border-radius: 9999px; border: 1px solid var(--line-2); background: var(--paper-3); font-size: 14px; font-weight: 500; color: var(--ink-2); cursor: pointer; }
+    .ptab:hover { border-color: var(--ink-3); }
+    .ptab.active { background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
+
+    .seg { display: inline-flex; gap: 4px; padding: 4px; background: var(--paper); border: 1px solid var(--line-2); border-radius: 9999px; }
+    .seg button { padding: 8px 16px; border-radius: 9999px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+    .seg button.active { background: var(--ink); color: var(--paper-2); font-weight: 600; }
+
+    /* hero countdown + stats strip */
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
+    .countdown .v { font-family: 'Fraunces', serif; font-weight: 400; font-size: 64px; line-height: 0.95; letter-spacing: -0.03em; }
+    .countdown .l { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 4px; }
+    .cstats { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.15); }
+    @media (max-width: 700px){ .cstats { grid-template-columns: 1fr 1fr; } }
+    .cstat .v { font-family: 'Fraunces', serif; font-weight: 400; font-size: 30px; letter-spacing: -0.02em; line-height: 1; }
+    .cstat .l { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-top: 6px; }
+
+    .lb-name { font-size: 14.5px; font-weight: 600; }
+    .lb-dept { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+    .lb-pts { font-family: 'Fraunces', serif; font-size: 18px; font-variant-numeric: tabular-nums; }
+
+    .dept-row { display: grid; grid-template-columns: 120px 1fr 64px; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .dept-row:last-child { border-bottom: none; }
+    .dept-row .dn { font-size: 14px; font-weight: 500; }
+    .dept-row .dp { text-align: right; font-family: 'Fraunces', serif; font-size: 16px; font-variant-numeric: tabular-nums; }
+    .barlab { height: 22px; border-radius: 9999px; background: var(--line); overflow: hidden; position: relative; }
+    .barlab > span { display: flex; align-items: center; height: 100%; padding: 0 11px; color: #fff; font-size: 11px; font-weight: 600; background: var(--ink); border-radius: 9999px; white-space: nowrap; }
+    .barlab > span.warn { background: #E0A106; }
+    .barlab > span.bad { background: #C9483B; }
+
+    .hist-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 16px 0; }
+    .hist-stats .v { font-family: 'Fraunces', serif; font-size: 22px; letter-spacing: -0.01em; }
+    .hist-stats .l { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); margin-top: 2px; }
+    .medal { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper-2); display: grid; place-items: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip">
+    <a href="index.html">Landing</a>
+    <a href="home.html">Aluno (Coach)</a>
+    <a href="onboarding.html">Onboarding</a>
+    <a href="hq-home.html" class="on">CEO (HQ)</a>
+    <a href="../index.html" class="sp">← demo v1</a>
+  </div>
+
+  <div class="app">
+    <aside class="side">
+      <a href="index.html" class="side-brand">ALTARA<span class="tech">tech.</span></a>
+      <div class="side-profile">
+        <div class="av">BM</div>
+        <div><div class="pn">Brittany</div><div class="pp">ZNIT · CEO</div></div>
+      </div>
+      <div class="side-group">Programa</div>
+      <a href="hq-home.html" class="side-item"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Início</a>
+      <a href="hq-programa.html" class="side-item"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Programa</a>
+      <div class="side-group">Adoção</div>
+      <a href="hq-adocao.html" class="side-item"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg> Adoção &amp; ROI</a>
+      <a href="hq-challenges.html" class="side-item active"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9V4h12v5a6 6 0 0 1-12 0z"/><path d="M9 17h6v4H9z"/><path d="M12 15v2"/></svg> Challenges</a>
+      <a href="hq-time.html" class="side-item"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg> Time</a>
+      <a href="hq-workflows.html" class="side-item"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg> Workflows</a>
+      <div class="side-foot">
+        <div class="row"><span>Modo claro</span><span class="toggle"></span></div>
+        <div class="row"><span>Plano</span><span class="plan-pill">Piloto</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topapp">
+        <div class="crumbs">HQ · Challenges</div>
+      </div>
+
+      <div class="canvas">
+
+        <div class="page-head">
+          <div>
+            <h1 class="h1-serif">Challenges</h1>
+            <p class="lead mt-2">Eventos gamificados de adoção · janelas de 14–21 dias com leaderboard público.</p>
+          </div>
+          <div class="flex gap-3 wrap-flex">
+            <button class="btn btn-light btn-sm">
+              <svg class="arrow" viewBox="0 0 24 24" style="width:16px;height:16px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Disparar lembrete
+            </button>
+            <button class="btn btn-dark btn-sm">
+              <svg class="arrow" viewBox="0 0 24 24" style="width:16px;height:16px"><polygon points="3 11 21 3 21 21 3 13 3 11"/></svg>
+              Preparar anúncio
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="ptabs">
+          <button class="ptab active">Atual</button>
+          <button class="ptab">Histórico</button>
+        </div>
+
+        <!-- Challenge atual — hero -->
+        <div class="card-ink mb-8" style="padding:36px 40px;border-radius:var(--r-xl)">
+          <div class="hero-top">
+            <div>
+              <div class="eyebrow" style="color:rgba(255,255,255,0.6)">Challenge 2 em execução</div>
+              <h2 class="serif mt-3" style="font-weight:500;font-size:30px;letter-spacing:-0.02em;line-height:1.15;max-width:22ch">Especialização — Atendimento ao Cliente com IA pra varejo</h2>
+            </div>
+            <div class="countdown" style="text-align:right">
+              <div class="v">8</div>
+              <div class="l">dias restantes</div>
+            </div>
+          </div>
+          <div class="cstats">
+            <div class="cstat"><div class="v">42%</div><div class="l">Progresso médio</div></div>
+            <div class="cstat"><div class="v">23/32</div><div class="l">Funcionários engajados</div></div>
+            <div class="cstat"><div class="v">+18</div><div class="l">Aplicações reportadas</div></div>
+            <div class="cstat"><div class="v">5.420</div><div class="l">Pontos distribuídos</div></div>
+          </div>
+        </div>
+
+        <!-- Toggle -->
+        <div class="flex justify-between items-center mb-6 wrap-flex gap-3">
+          <div class="seg">
+            <button class="active">Ranking individual</button>
+            <button>Por departamento</button>
+          </div>
+          <p class="muted" style="font-size:13.5px">Privacidade: <strong style="color:var(--ink)">nominal</strong> · definido pela CEO</p>
+        </div>
+
+        <div class="grid-2 mb-8" style="align-items:start">
+
+          <!-- Top 10 leaderboard -->
+          <div class="card">
+            <div class="sec-head"><h2 class="h2-serif" style="font-size:20px">Top 10 — Challenge 2</h2></div>
+            <div class="lb-row">
+              <div class="medal">1</div>
+              <div><div class="lb-name">Mariana Souza</div><div class="lb-dept">Marketing</div><div class="lb-bar"><span style="width:100%"></span></div></div>
+              <div class="lb-pts">1.420</div>
+            </div>
+            <div class="lb-row">
+              <div class="medal">2</div>
+              <div><div class="lb-name">Rafael Fernandes</div><div class="lb-dept">Comercial</div><div class="lb-bar"><span style="width:83%"></span></div></div>
+              <div class="lb-pts">1.180</div>
+            </div>
+            <div class="lb-row">
+              <div class="medal">3</div>
+              <div><div class="lb-name">Patrícia Lima</div><div class="lb-dept">Operações</div><div class="lb-bar"><span style="width:69%"></span></div></div>
+              <div class="lb-pts">980</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank">4</div>
+              <div><div class="lb-name">Carlos Andrade</div><div class="lb-dept">Comercial</div><div class="lb-bar"><span style="width:58%"></span></div></div>
+              <div class="lb-pts">820</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank">5</div>
+              <div><div class="lb-name">Diego Castro</div><div class="lb-dept">Marketing</div><div class="lb-bar"><span style="width:52%"></span></div></div>
+              <div class="lb-pts">740</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank">6</div>
+              <div><div class="lb-name">Ana Silva</div><div class="lb-dept">Customer Success</div><div class="lb-bar"><span style="width:48%"></span></div></div>
+              <div class="lb-pts">680</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank">7</div>
+              <div><div class="lb-name">João Bruno Palermo</div><div class="lb-dept">Comercial</div><div class="lb-bar"><span style="width:44%"></span></div></div>
+              <div class="lb-pts">620</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank">8</div>
+              <div><div class="lb-name">Fernanda Torres</div><div class="lb-dept">Produto</div><div class="lb-bar"><span style="width:41%"></span></div></div>
+              <div class="lb-pts">580</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank">9</div>
+              <div><div class="lb-name">Lucas Pereira</div><div class="lb-dept">Operações</div><div class="lb-bar"><span style="width:36%"></span></div></div>
+              <div class="lb-pts">510</div>
+            </div>
+            <div class="lb-row" style="border-bottom:none">
+              <div class="lb-rank">10</div>
+              <div><div class="lb-name">Juliana Martins</div><div class="lb-dept">Customer Success</div><div class="lb-bar"><span style="width:32%"></span></div></div>
+              <div class="lb-pts">460</div>
+            </div>
+          </div>
+
+          <!-- Por departamento -->
+          <div class="col gap-4">
+            <div class="card">
+              <div class="sec-head"><h2 class="h2-serif" style="font-size:20px">Progresso por departamento</h2></div>
+              <div class="dept-row">
+                <span class="dn">Marketing</span>
+                <div class="barlab"><span style="width:88%">88% engajado</span></div>
+                <span class="dp">2.140</span>
+              </div>
+              <div class="dept-row">
+                <span class="dn">Produto</span>
+                <div class="barlab"><span style="width:78%">78%</span></div>
+                <span class="dp">1.580</span>
+              </div>
+              <div class="dept-row">
+                <span class="dn">Customer Success</span>
+                <div class="barlab"><span style="width:68%">68%</span></div>
+                <span class="dp">1.140</span>
+              </div>
+              <div class="dept-row">
+                <span class="dn">Operações</span>
+                <div class="barlab"><span class="warn" style="width:52%">52%</span></div>
+                <span class="dp">860</span>
+              </div>
+              <div class="dept-row">
+                <span class="dn">Comercial</span>
+                <div class="barlab"><span class="bad" style="width:38%">38%</span></div>
+                <span class="dp">620</span>
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="flex justify-between items-center gap-4 wrap-flex">
+                <div>
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="tag tag-live">Adoção em risco</span>
+                  </div>
+                  <p style="font-size:14px;color:var(--ink-2);max-width:42ch">Comercial está em 38% (meta: 70% até dia 10). Faltam 8 dias. Disparar lembrete?</p>
+                </div>
+                <button class="btn btn-dark btn-sm">
+                  <svg class="arrow" viewBox="0 0 24 24" style="width:15px;height:15px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  Disparar
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Histórico -->
+        <div class="sec-head mt-6">
+          <h2 class="h2-serif">Histórico de challenges encerrados</h2>
+          <a href="#">Ver todos →</a>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Challenge 1 · Fundamentos</h3>
+                <p class="muted mt-2" style="font-size:12.5px">15–29 abril · 14 dias</p>
+              </div>
+              <span class="tag tag-ok">Encerrado</span>
+            </div>
+            <div class="hist-stats">
+              <div><div class="v">78%</div><div class="l">Conclusão</div></div>
+              <div><div class="v">25/32</div><div class="l">Certificados</div></div>
+              <div><div class="v">+34</div><div class="l">Aplicações</div></div>
+            </div>
+            <div class="flex items-center gap-2" style="font-size:13.5px;color:var(--ink-2)">
+              <span class="medal">1</span> Mariana Souza · Marketing
+            </div>
+            <button class="btn btn-light btn-sm mt-4" style="width:100%;justify-content:center">Ver snapshot completo</button>
+          </div>
+
+          <div class="card" style="opacity:0.62">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Challenge 3 · Especialização Avançada</h3>
+                <p class="muted mt-2" style="font-size:12.5px">a partir de 16 jun · 21 dias</p>
+              </div>
+              <span class="tag">Agendado</span>
+            </div>
+            <div class="hist-stats">
+              <div><div class="v">—</div><div class="l">Pendente</div></div>
+              <div><div class="v">—</div><div class="l">Pendente</div></div>
+              <div><div class="v">—</div><div class="l">Pendente</div></div>
+            </div>
+            <p class="muted" style="font-size:13.5px">CEO escolhe trilhas no review da semana 8 (31 mai).</p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="demo.js" defer></script>
+</body>
+</html>

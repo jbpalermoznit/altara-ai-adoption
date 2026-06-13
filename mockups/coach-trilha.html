@@ -189,27 +189,25 @@
     </defs>
   </svg>
 
-  <div class="mockup-nav">
-    <strong>mockup</strong>
-    <a href="index.html">← hub</a>
-    <a href="coach-home.html">Coach Home</a>
-    <a href="coach-trilha.html" class="active">Trilha</a>
-    <a href="coach-licao.html">Lição</a>
-    <a href="coach-celebracao-intermediaria.html">Celebração</a>
-  </div>
+  <!-- Demo persona switcher -->
+  <nav class="mockup-nav">
+    <a href="index.html" class="demo-brand">altara</a>
+    <span class="demo-sep">DEMO</span>
+    <a href="hq-home.html">Visão CEO · HQ</a>
+    <a href="coach-home.html" class="active">Visão Colaborador · Coach</a>
+    <a href="index.html" class="demo-allscreens">Todas as telas</a>
+  </nav>
 
   <div class="app">
 
     <aside class="sidebar">
       <a href="index.html" class="sidebar-logo">altara</a>
       <a class="nav-item" href="coach-home.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg> Home</a>
-      <a class="nav-item active"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg> Trilhas</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg> Apply</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Workflows</a>
-      <a class="nav-item"><svg class="icon" viewBox="0 0 24 24"><use href="#i-user"/></svg> Perfil</a>
-      <a class="nav-item" style="margin-top: 16px; color: var(--altara-600); font-weight: 600;">
-        <svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Solicitar trilha
-      </a>
+      <a class="nav-item active" href="coach-trilha.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg> Trilhas</a>
+      <a class="nav-item" href="coach-apply-catalogo.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg> Aprender</a>
+      <a class="nav-item" href="coach-recursos.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Recursos</a>
+      <a class="nav-item" href="coach-certificacao.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-user"/></svg> Perfil</a>
+      <a class="nav-item" href="coach-onboarding.html" style="margin-top: 16px; color: var(--altara-600); font-weight: 600;"><svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Solicitar trilha</a>
     </aside>
 
     <main class="main">
@@ -219,7 +217,6 @@
           <span class="topbar-context">ZNIT Consultoria · Comercial</span>
         </div>
         <div class="topbar-right">
-          <button class="btn btn-ghost btn-icon-only"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bell"/></svg></button>
           <div class="avatar">JB</div>
         </div>
       </header>
@@ -254,10 +251,10 @@
           <div class="trilha-progress-text">3 de 5 lições · 60% concluído</div>
 
           <div class="flex gap-3 mt-6 flex-wrap">
-            <button class="btn btn-primary btn-lg">
+            <a href="coach-licao.html" class="btn btn-primary btn-lg">
               Continuar da lição 3
               <svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-arrow-right"/></svg>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -265,7 +262,7 @@
         <div class="caption mb-4">Lições</div>
         <div class="licao-grid">
 
-          <a class="licao-card completed">
+          <a href="coach-licao.html" class="licao-card completed">
             <div class="licao-num completed">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-check"/></svg>
             </div>
@@ -279,7 +276,7 @@
             </div>
           </a>
 
-          <a class="licao-card completed">
+          <a href="coach-licao.html" class="licao-card completed">
             <div class="licao-num completed">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-check"/></svg>
             </div>
@@ -342,10 +339,10 @@
             <h2>Você desbloqueia: Briefing pré-reunião automatizado</h2>
             <p>Workflow completo pra gerar briefing de qualquer cliente em 30 segundos usando Copilot Studio agent configurado por você.</p>
           </div>
-          <button class="btn btn-secondary" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.3);">
+          <a href="coach-workflow-handoff.html" class="btn btn-secondary" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.3);">
             Ver prévia
             <svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-arrow-right"/></svg>
-          </button>
+          </a>
         </div>
 
         <!-- Reset trilha (secondary action) -->
@@ -359,5 +356,6 @@
 
   </div>
 
+  <script src="demo.js" defer></script>
 </body>
 </html>

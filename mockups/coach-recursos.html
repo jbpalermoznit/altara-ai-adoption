@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recursos — Workflows · Altara</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- SVG sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4v-7H10v7H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"/><path d="M19 14l.75 2.25L22 17l-2.25.75L19 20l-.75-2.25L16 17l2.25-.75z"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Demo persona switcher -->
+  <nav class="mockup-nav">
+    <a href="index.html" class="demo-brand">altara</a>
+    <span class="demo-sep">DEMO</span>
+    <a href="hq-home.html">Visão CEO · HQ</a>
+    <a href="coach-home.html" class="active">Visão Colaborador · Coach</a>
+    <a href="index.html" class="demo-allscreens">Todas as telas</a>
+  </nav>
+
+  <div class="app">
+
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo">altara</a>
+      <a class="nav-item" href="coach-home.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg> Home</a>
+      <a class="nav-item" href="coach-trilha.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg> Trilhas</a>
+      <a class="nav-item" href="coach-apply-catalogo.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg> Aprender</a>
+      <a class="nav-item active" href="coach-recursos.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Recursos</a>
+      <a class="nav-item" href="coach-certificacao.html"><svg class="icon" viewBox="0 0 24 24"><use href="#i-user"/></svg> Perfil</a>
+      <a class="nav-item" href="coach-onboarding.html" style="margin-top: 16px; color: var(--altara-600); font-weight: 600;"><svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Solicitar trilha</a>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-context">ZNIT Consultoria · Comercial</span>
+        </div>
+        <div class="topbar-right">
+          <div class="avatar">JB</div>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- Header -->
+        <div class="mb-6">
+          <h1 class="h1">Recursos</h1>
+          <p class="body-lg text-muted mt-2">Workflows prontos pra usar — passo a passo + prompt otimizado pras ferramentas que a ZNIT já paga. Cada um economiza horas numa tarefa real.</p>
+        </div>
+
+        <!-- Search -->
+        <div class="card mb-6" style="padding: 14px 16px;">
+          <div class="flex items-center gap-3">
+            <svg class="icon icon-sm text-muted" viewBox="0 0 24 24"><use href="#i-search"/></svg>
+            <input type="text" class="recursos-search" placeholder="Buscar workflow por nome, tarefa ou ferramenta..." style="border: none; background: transparent; font-family: inherit; font-size: 15px; width: 100%; outline: none; color: var(--neutral-900);">
+          </div>
+        </div>
+
+        <!-- Próximo a desbloquear -->
+        <div class="card mb-8" style="border-left: 3px solid var(--altara-600);">
+          <div class="flex items-start gap-4 flex-wrap">
+            <div class="flex-1">
+              <div class="caption mb-2" style="color: var(--altara-700);">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" style="vertical-align: -3px;"><use href="#i-lock"/></svg>
+                Próximo a desbloquear
+              </div>
+              <h3 class="h3 mb-2">Pesquisa de Mercado com Copilot</h3>
+              <p class="body text-muted mb-4">Roda uma pesquisa de mercado estruturada em minutos: define escopo, levanta concorrentes e gera um sumário executivo. Você desbloqueia ao concluir a Trilha de Fundamentos.</p>
+              <div class="flex gap-3 flex-wrap">
+                <span class="tag tag-peach">Marketing &amp; Comercial</span>
+                <span class="body-sm text-muted">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" style="vertical-align: -3px;"><use href="#i-sparkles"/></svg>
+                  Microsoft Copilot
+                </span>
+              </div>
+            </div>
+            <a href="coach-trilha.html" class="btn btn-secondary">Ver trilha</a>
+          </div>
+        </div>
+
+        <!-- Disponíveis agora -->
+        <div class="section-title mb-4">
+          <h2>Disponíveis agora</h2>
+          <span class="body-sm text-muted">6 workflows · ordenados por uso na ZNIT</span>
+        </div>
+
+        <div class="grid-3 mb-6">
+
+          <div class="card">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="tag tag-pink">Comercial</span>
+              <span class="body-sm text-muted" style="font-size: 12px;">8 colegas usam</span>
+            </div>
+            <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Proposta comercial em 5 min</h3>
+            <p class="body-sm mb-3">Transforma um briefing do cliente em proposta personalizada com escopo, preço e próximos passos — usando Copilot Studio.</p>
+            <p class="body-sm text-muted mb-4" style="font-size: 12px;"><strong>Economiza ~40min</strong> por proposta · Microsoft Copilot</p>
+            <a href="coach-workflow-handoff.html" class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="tag tag-mint">Comercial</span>
+              <span class="body-sm text-muted" style="font-size: 12px;">5 colegas usam</span>
+            </div>
+            <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Lead enrichment via LinkedIn</h3>
+            <p class="body-sm mb-3">Enriquece uma lista de leads cruzando dados públicos do LinkedIn (cargo, empresa, sinais de compra) com um GPT customizado.</p>
+            <p class="body-sm text-muted mb-4" style="font-size: 12px;"><strong>~30 leads/hora</strong> enriquecidos · ChatGPT Enterprise</p>
+            <a href="coach-workflow-handoff.html" class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="tag tag-lavender">Comercial</span>
+              <span class="body-sm text-muted" style="font-size: 12px;">3 colegas usam</span>
+            </div>
+            <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Briefing pré-reunião cliente</h3>
+            <p class="body-sm mb-3">Compila contexto da conta + últimas interações num sumário pra você rodar antes da call e chegar afiado.</p>
+            <p class="body-sm text-muted mb-4" style="font-size: 12px;"><strong>Economiza ~25min</strong> por reunião · Microsoft Copilot</p>
+            <a href="coach-workflow-handoff.html" class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="tag tag-butter">Geral</span>
+              <span class="body-sm text-muted" style="font-size: 12px;">12 colegas usam</span>
+            </div>
+            <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Resumo de reunião + action items</h3>
+            <p class="body-sm mb-3">Cola a transcrição (ou notas) e recebe um resumo com decisões, responsáveis e próximos passos prontos pra mandar no e-mail.</p>
+            <p class="body-sm text-muted mb-4" style="font-size: 12px;"><strong>Economiza ~20min</strong> por reunião · Microsoft Copilot</p>
+            <a href="coach-workflow-handoff.html" class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="tag tag-peach">Suporte</span>
+              <span class="body-sm text-muted" style="font-size: 12px;">6 colegas usam</span>
+            </div>
+            <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Triagem de tickets de suporte</h3>
+            <p class="body-sm mb-3">Classifica tickets por urgência e tema, sugere resposta-base e identifica os que precisam escalar — com um GPT customizado.</p>
+            <p class="body-sm text-muted mb-4" style="font-size: 12px;"><strong>~3x mais rápido</strong> na triagem · ChatGPT Enterprise</p>
+            <a href="coach-workflow-handoff.html" class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="tag tag-mint">Marketing</span>
+              <span class="body-sm text-muted" style="font-size: 12px;">4 colegas usam</span>
+            </div>
+            <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Análise de concorrência</h3>
+            <p class="body-sm mb-3">Compara seu produto com 3 concorrentes em posicionamento, preço e diferenciais, e aponta oportunidades — usando Claude com contexto longo.</p>
+            <p class="body-sm text-muted mb-4" style="font-size: 12px;"><strong>Economiza ~2h</strong> de research · Claude</p>
+            <a href="coach-workflow-handoff.html" class="link" style="font-size: 13px; font-weight: 600;">Usar workflow →</a>
+          </div>
+
+        </div>
+
+        <!-- Footer: solicitar -->
+        <div class="card" style="background: var(--altara-50); border-color: var(--altara-200);">
+          <div class="flex items-center justify-between flex-wrap gap-4">
+            <div>
+              <div class="caption mb-2" style="color: var(--altara-700);">Não achou o que precisa?</div>
+              <h3 class="h3" style="color: var(--neutral-900);">Descreva sua tarefa e o Coach cria um workflow novo pra você</h3>
+              <p class="body-sm text-muted mt-2">Em poucos minutos no Aprender você gera um passo a passo + prompt customizado pro seu caso.</p>
+            </div>
+            <a href="coach-apply-catalogo.html" class="btn btn-accent">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg>
+              Criar no Aprender
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="demo.js" defer></script>
+</body>
+</html>
